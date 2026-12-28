@@ -34,13 +34,16 @@
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
   body { margin: 0; background: #f1eff1; color: #22191d; font: 16px/1.5 Poppins, Arial, sans-serif; }
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
   .prayer-page { max-width: 640px; min-height: 100vh; margin: auto; background: #fff; }
   h1 { margin: 0; text-wrap: balance; text-align: center; font-size: clamp(13px, 4.3vw, 24px); font-weight: 800; line-height: 1.32; letter-spacing: -.018em; }
   .headline-line { display: block; white-space: nowrap; }
   .headline-line > span { color: #bd0019; }
-  .intro { padding: 18px 10px 14px; }
-  .player-band { background: #000; }
-  .player-frame { position: relative; width: 100%; max-width: 360px; margin: 0 auto; }
+  .intro { padding: 10px; }
+  /* quadro 3:4, o formato do vídeo; em tela baixa ele encolhe para título e vídeo caberem juntos */
+  .player-frame { position: relative; width: 100%; max-width: min(420px, max(240px, calc((100vh - 80px) * .75))); margin: 0 auto; aspect-ratio: 3 / 4; }
+  @supports (height: 100svh) { .player-frame { max-width: min(420px, max(240px, calc((100svh - 80px) * .75))); } }
+  .player-frame vturb-smartplayer { max-width: 100% !important; }
   .supporters { padding: 12px 20px 0; }
   .supporters img { display: block; width: 70%; max-width: 300px; height: auto; margin: 0 auto; }
   .comments { padding: 16px 17px 32px; }
@@ -50,8 +53,6 @@
   .comment-avatar { display: block; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #f3d9df; }
   .comment-body { background: #eff0f3; border-radius: 14px; padding: 9px 12px; font-size: 14px; }
   .comment-body strong { display: block; font-size: 13px; }
-  /* celular deitado: o vídeo inteiro cabe na tela */
-  @media (orientation: landscape) and (max-height: 600px) { .player-frame { max-width: max(220px, calc((100vh - 16px) * .75)); } }
 </style>
 
   <!-- UTMfy -->
